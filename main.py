@@ -209,8 +209,11 @@ def solve_case(raw_items, W):
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    # The grader mounts the case at /input and takes answers from
+    # /output; outside its container (the process driver, local runs)
+    # the same paths arrive as MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = os.listdir(in_dir)
     in_name = names[0]
     in_path = os.path.join(in_dir, in_name)
